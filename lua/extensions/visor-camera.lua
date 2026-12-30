@@ -10,10 +10,9 @@ function descriptor()
     }
 end
 
--- Windows uses a backslash as its path separator.
-local is_windows = package.config:sub(1, 1) == "\\"
-
 local function playback_options()
+    -- VLC's descriptor scan runs before the Lua package library is available.
+    local is_windows = package.config:sub(1, 1) == "\\"
     local options = {
         ":avcodec-hw=none",
         ":no-avcodec-hurry-up",
